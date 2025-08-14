@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SPACE X </title>
+  <meta name="description" content="Smash Point — zamonaviy o'quv markazi. Kurslar, dars jadvali va onlayn ro'yxatdan o'tish." />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="./images/SPACE.png">
+  <!-- CSS ulash -->
+  <link rel="stylesheet" href="edu.css">
+</head>
+<!-- Modal -->
+<div id="courseModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <h2 id="courseTitle"></h2>
+    <p id="courseDescription"></p>
+  </div>
+</div>
+
+<div id="registrationForm" class="registration-form">
+  <span class="close-btn" onclick="closeRegistration()">&times;</span>
+  <h2 id="regCourseTitle">Course Registration</h2>
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Email" required>
+    <input type="tel" placeholder="Phone Number" required>
+    <button type="submit">Submit</button>
+  </form>
+</div>
+
+<script>
+  // Modal oynani ochish
+  function showDetails(course) {
+    const titles = {
+      'IELTS': 'IELTS Preparation',
+      'HISTORY': 'History Exam Preparation',
+      'IT': 'Computer Fundamentals',
+      'Mathematics': 'Mathematics Exam Prep',
+      'SPORT': 'Football Training',
+      'Volleyball': 'Volleyball Training',
+      'CHEMISTRY': 'Chemistry Basics',
+      'Biology': 'Biology Science',
+      'Physics': 'Physics Fundamentals'
+    };
+    const descriptions = {
+      'IELTS': 'Listening, Reading, Writing, Speaking bo‘yicha 3 oylik tayyorlov kursi.',
+      'HISTORY': 'Tarix bo‘yicha imtihonlarga tayyorlash kursi.',
+      'IT': 'Kompyuter asoslari: Office, Web, Python boshlang‘ich.',
+      'Mathematics': 'Bir yillik matematika tayyorlov kursi.',
+      'SPORT': 'Futbol: jamoaviy mashg‘ulotlar va taktika.',
+      'Volleyball': 'Volleyball bo‘yicha haftasiga 3 marta amaliy mashg‘ulotlar.',
+      'CHEMISTRY': 'Kimyo asoslari va laboratoriya ishlari.',
+      'Biology': 'Tirik organizmlar va tabiat qonuniyatlari.',
+      'Physics': 'Harakat, energiya va koinot qonunlari.'
+    };
+
+    document.getElementById('courseTitle').innerText = titles[course] || course;
+    document.getElementById('courseDescription').innerText = descriptions[course] || '';
+    document.getElementById('courseModal').style.display = 'block';
+  }
+
+  // Modalni yopish
+  function closeModal() {
+    document.getElementById('courseModal').style.display = 'none';
+  }
+
+  // Ro'yxatdan o'tish formasini ochish
+  function enroll(course) {
+    document.getElementById('regCourseTitle').innerText = `Registration — ${course}`;
+    document.getElementById('registrationForm').style.display = 'block';
+  }
+
+  // Ro'yxatdan o'tish formasini yopish
+  function closeRegistration() {
+    document.getElementById('registrationForm').style.display = 'none';
+  }
+
+  // Kontakt formasini ochish
+  function openContact() {
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Kontakt formasini yuborish
+  function submitForm(event) {
+    event.preventDefault();
+    alert('Xabaringiz yuborildi! Tez orada siz bilan bog‘lanamiz.');
+    event.target.reset();
+  }
+
+  // Modal va forma tashqarisini bosganda yopish
+  window.onclick = function(event) {
+    const modal = document.getElementById('courseModal');
+    const regForm = document.getElementById('registrationForm');
+    if (event.target === modal) modal.style.display = 'none';
+    if (event.target === regForm) regForm.style.display = 'none';
+  };
+</script>
+
+
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">SP</div>
+          <div>
+            <h1>SPACE X</h1>
+            <div class="small muted">education and sport center</div>
+          </div>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#schedule">Timetables</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+            
+        
+        
+        <a class="cta" href="#contact">REGISTRATION</a>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <h2>SPACE X — Ready for your success</h2>
+          <p>We develop our students in sports and academics. There are courses available for IELTS, computer literacy, and sports coaching.</p>
+          <div class="stats">
+            <div class="stat"><b>120+</b><span class="small muted">Success</span></div>
+            <div class="stat"><b>20</b><span class="small muted">Courses</span></div>
+            <div class="stat"><b>15</b><span class="small muted">Coaches</span></div>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:10px">
+            <a class="cta" href="#courses">View the courses</a>
+            <a class="pill" href="#schedule">Timetables</a>
+          </div>
+        </div>
+        <aside>
+          <div class="upcoming">
+            <h3>Courses for the near future</h3>
+            <div class="course">
+              <div class="pill">IELTS</div>
+              <h3>IELTS preparation</h3>
+              <p class="muted small">3 months, group and individual options</p>
+            </div>
+            <div class="course">
+              <div class="pill">Sport</div>
+              <h3>Volleyball training</h3>
+              <p class="muted small">Practical classes three times a week</p>
+            </div>
+            <div class="buttons">
+              <button onclick="openContact()">Let it be</button>
+              <a class="pill" href="#contact">Questions?</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+      <section id="about" class="hero-card">
+        <img src="./image.png" alt="About Us Image" class="about-image" />
+      </section>
+      
+
+      <!-- About -->
+      <section id="about" class="hero-card">
+        <h2>About us</h2>
+        <p class="muted">
+Welcome to our website! We are passionate about delivering the best experience to our visitors by combining innovative design with high-quality content. Our team is dedicated to creating engaging, user-friendly solutions that meet the needs of our diverse audience.
+
+Founded with the vision of connecting people through meaningful and inspiring content, we strive to continuously improve and expand our offerings. Whether you’re here to learn, explore, or simply enjoy, we hope you find everything you’re looking for and more.
+
+We believe in transparency, creativity, and commitment to excellence. Your feedback and support are invaluable to us as we grow and evolve. Thank you for visiting, and we look forward to sharing our journey with you!
+        </p>
+      </section>
+         <section id="animatedImageContainer" style="text-align:center; margin:40px;">
+        <img src="./images/SPACE.png" alt="Animated Image" class="animated-img"  />
+      </section>
+
+      <!-- Courses -->
+      <section id="courses">
+        <h2>Kurslar</h2>
+        <div class="courses">
+          <div class="course">
+            <div class="pill">IELTS</div>
+            <h3>General & Academic</h3>
+            <p class="muted small">Listening, Reading, Writing, Speaking. 3-month course.</p>
+            <div class="course-buttons">
+              <button onclick="enroll('IELTS')">REGISTRATION</button>
+              <a class="pill" onclick="showDetails('IELTS')">Detailed</a>
+            </div>
+          </div>
+          <div class="course">
+            <div class="pill">HISTORY</div>
+            <h3>Exam preparation</h3>
+            <p class="muted small">3-month course.</p>
+            <div class="course-buttons">
+              <button onclick="enroll('HISTORY')">REGISTRATION</button>
+              <a class="pill" onclick="showDetails('HISTORY')">Detailed</a>
+            </div>
+          </div>
+          <div class="course">
+            <div class="pill">IT</div>
+            <h3>Fundamentals of Computers</h3>
+            <p class="muted small">Office, Web basics, Python beginner.</p>
+            <div class="course-buttons">
+              <button onclick="enroll('Computer basics')">REGISTRATION</button>
+              <a class="pill" onclick="showDetails('IT')">Detailed</a>
+            </div>
+          </div>
+          <div class="course">
+            <div class="pill">MATH</div>
+            <h3>Exam preparation</h3>
+            <p class="muted small">a-year-course.</p>
+            <div class="course-buttons">
+              <button onclick="enroll('MATH')">REGISTRATION</button>
+              <a class="pill" onclick="showDetails('Mathematics')">Detailed</a>
+            </div>
+          </div>
+          <div class="course">
+            <div class="pill">SPORT</div>
+            <h3>Football training</h3>
+            <p class="muted small">Team training, teaching tactics.</p>
+            <div class="course-buttons">
+              <button onclick="enroll('SPORT')">REGISTRATION</button>
+              <a class="pill" onclick="showDetails('SPORT')">Detailed</a>
+            </div>
+          </div>
+          <div class="course">
+            <div class="pill">SPORT</div>
+            <h3>Volleyball Trening</h3>
+            <p class="muted small">Team training, teaching tactics.</p>
+            <div class="course-buttons">
+              <button onclick="enroll('Volleyball')">REGISTRATION</button>
+              <a class="pill" onclick="showDetails('Volleyball')">Detailed</a>
+            </div>
+          </div>
+          <div class="course">
+            <div class="pill">CHEMISTRY</div>
+            <h3>Work insparation</h3>
+            <p class="muted small">3-month coure.</p>
+            <div class="course-buttons">
+              <button onclick="enroll('CHEMISTRY')">REGISTRATION</button>
+              <a class="pill" onclick="showDetails('CHEMISTRY')">Detailed</a>
+            </div>
+          </div>
+          <div class="course">
+            <div class="pill">NATURAL SCIENCE</div>
+            <h3>Biology</h3>
+            <p class="muted small">explore living organisms ang the laws of nature.</p>
+            <div class="course-buttons">
+              <button onclick="enroll('Biology')">REGISTRATION</button>
+              <a class="pill" onclick="showDetails('Biology')">Detailed</a>
+            </div>
+          </div>
+          <div class="course">
+            <div class="pill">EXACT SCIENCE</div>
+              <h3>Physics</h3>
+              <p class="muted small">Understand the laws of motion, energy, and the universe.</p>
+              <div class="course-buttons">
+              <button onclick="enroll('Physics')">REGISTRATION</button>
+              <a class="pill" onclick="showDetails('Physics')">Detailed</a>
+              </div>
+            </div>
+          </div>
+      </section>
+      <section id="gallery">
+        <h2>Our Center</h2>
+        <div class="gallery-container">
+          <img src="salom7.webp" alt="">
+          <img src="./salom3.jpg" alt="Classroom">
+          <img src="./planning-a-fitness-site.jpg" alt="Sports Area">
+         <img src="salom10.jfif" alt="">
+          <img src="salom8.jpg" alt="">
+          <img src="./salom9.jfif" alt="Event">
+        </div>
+      </section>
+      
+
+      <!-- Schedule -->
+      <section id="schedule" class="schedule">
+        <h2>Timetables</h2>
+        <table>
+          <thead>
+            <tr><th>day</th><th>Course</th><th>Time</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Monday</td><td>IELTS</td><td>18:00 - 20:00</td></tr>
+            <tr><td>Tuesday</td><td>Volleyball</td><td>8:00 - 10:00</td></tr>
+            <tr><td>Wednesday</td><td>football</td><td>15:00 - 17:00</td></tr>
+            <tr><td>thursday</td><td>biology & chemistry</td><td>9:00 - 11:00  11:00 - 13:00</td></tr>
+            <tr><td>friday</td><td>Physics</td><td>6:00 - 8:00</td></tr>
+            <tr><td>saturday</td><td>math & history</td><td>:700 - 10:00  14:00 - 16:00</td></tr>
+            <tr><td>sunday</td><td>Exam("IELTS")</td><td>8:00 - 10:00</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="achievements">
+        <h2>Our Achievements</h2>
+        <div class="slider-container">
+          <div class="slider" id="achievementSlider">
+            <div class="achievement-card">
+              <img src="salom11.webp" alt="Volleyball">
+              <h3>John Smith</h3>
+              <p>Regional Volleyball Champion</p>
+            </div>
+            <div class="achievement-card">
+              <img src="salom12.webp" alt="Football">
+              <h3>Michael Johnson</h3>
+              <p>City Cup Winner</p>
+            </div>
+            <div class="achievement-card">
+              <img src="salom13.webp" alt="Chemistry">
+              <h3>Sara Lee</h3>
+              <p>National Chemistry Olympiad – 1st Place</p>
+            </div>
+            <div class="achievement-card">
+              <img src="salom15.webp" alt="IT">
+              <h3>Daniel Kim</h3>
+              <p>Web Development Competition Winner</p>
+            </div>
+            <div class="achievement-card">
+              <img src="salom16.webp" alt="History">
+              <h3>Emma Brown</h3>
+              <p>History Quiz Bowl Champion</p>
+            </div>
+            <div class="achievement-card">
+              <img src="salom17.webp" alt="IELTS">
+              <h3>Olivia Wilson</h3>
+              <p>IELTS Band 8.0 Achieved</p>
+            </div>
+            <div class="achievement-card">
+              <img src="salom18.webp" alt="Math">
+              <h3>James Taylor</h3>
+              <p>Mathematics Olympiad – Gold Medal</p>
+            </div>
+            <div class="achievement-card">
+              <img src="salom19.webp" alt="Physics">
+              <h3>Sophia Davis</h3>
+              <p>Physics Project Fair – 1st Prize</p>
+            </div>
+            <div class="achievement-card">
+              <img src="salom20.webp" alt="English">
+              <h3>William Anderson</h3>
+              <p>English Debate Contest Winner</p>
+            </div>
+          </div>
+          <button class="prev" onclick="moveSlide(-1)">❮</button>
+          <button class="next" onclick="moveSlide(1)">❯</button>
+        </div>
+      </section>
+      
+
+      <!-- Testimonials -->
+      <section id="testimonials">
+        <h2>What Our Clients Say</h2>
+        <div class="testimonial-slider">
+          <div class="slide active">
+            <p>"This school helped me achieve my IELTS goals in just 3 months!"</p>
+            <h4>- Soliyev Z.</h4>
+          </div>
+          <div class="slide">
+            <p>"The teachers are professional and friendly. Highly recommend!"</p>
+            <h4>- Alijonov M.</h4>
+          </div>
+          <div class="slide">
+            <p>"Great atmosphere and effective learning methods."</p>
+            <h4>- Yoqubjonov B.</h4>
+          </div>
+        </div>
+      </section>
+      
+
+        <aside class="testimonial">
+          <h3>Contact</h3>
+          <p class="muted small">Do you have a question? Fill out the form below or call +998 93 878 70 88.</p>
+          <form id="contact" onsubmit="submitForm(event)">
+            <input id="name" type="text" placeholder="Ism" required />
+            <input id="email" type="email" placeholder="Email" required />
+            <select id="courseSelect">
+              <option>Interested course</option>
+              <option>IELTS</option>
+              <option>Volleyball</option>
+              <option>History</option>
+              <option>football</option>
+              <option>Computer</option>
+              <option>Chemistry</option>
+              <option>Physics</option>
+              <option>Biology</option>
+              <option>math</option>
+            </select>
+            <textarea id="message" rows="3" placeholder="Xabar (ixtiyoriy)"></textarea>
+            <button type="submit">Send</button>
+          </form>
+        </aside>
+      </section>
+
+      <footer>
+        <div class="small muted">© 2025 SPACE X. Address: Fergana. Email: info@smashpoint.uz</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- JS ulash -->
+  <script src="edu.js"></script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+:root {
+    --bg: #0f1724;
+    --card: #0b1220;
+    --muted: #94a3b8;
+    --accent: #06b6d4;
+    --accent-2: #7c3aed;
+    --glass: rgba(255, 255, 255, 0.03);
+    --radius: 14px;
+    --maxw: 1100px;
+  }
+  
+
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Inter, Arial, sans-serif;
+    background: linear-gradient(180deg, #071126, #081022 60%);
+    color: #e6eef8;
+    line-height: 1.45;
+  }
+  
+  
+  .container { max-width: var(--maxw); margin: auto; padding: 28px; }
+  
+  /* Header */
+  header { position: sticky; top: 12px; z-index: 40; }
+  .nav {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 18px; padding: 10px 14px;
+    border-radius: 12px; backdrop-filter: blur(6px);
+  }
+  .brand { display: flex; gap: 12px; align-items: center; }
+  .logo {
+    
+    width: 44px; height: 44px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center; font-weight: 700;
+  }
+  nav ul { display: flex; gap: 14px; list-style: none; }
+  nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+  .cta {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    padding: 8px 14px; border-radius: 10px; color: #061421; font-weight: 700;
+  }
+  
+  /* Hero */
+  .hero {
+    display: grid; grid-template-columns: 1fr 420px;
+    gap: 28px; align-items: center; margin-top: 28px;
+  }
+  .hero-card {
+    background: var(--card); padding: 28px; border-radius: 18px;
+    box-shadow: 0 6px 30px rgba(2, 6, 23, 0.6);
+  }
+  .stats { display: flex; gap: 12px; }
+  .stat {
+    background: var(--glass); padding: 14px; border-radius: 12px;
+    text-align: center; min-width: 100px;
+  }
+  .stat b { display: block; font-size: 18px; }
+  
+  /* Courses */
+  .courses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .course {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    padding: 14px; border-radius: 12px;
+  }
+  .pill {
+    display: inline-block; padding: 6px 10px;
+    border-radius: 10px; background: rgba(255,255,255,0.03);
+    font-weight: 600; font-size: 13px; color: var(--muted);
+  }
+  
+  /* Schedule */
+  .schedule {
+    margin-top: 22px;
+    background: linear-gradient(180deg, rgba(124,58,237,0.06), transparent);
+    padding: 16px; border-radius: 12px;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 10px; text-align: left; color: var(--muted); }
+  th { color: #cfeafe; }
+  
+  /* Testimonials */
+  .testimonials { display: grid; grid-template-columns: 1fr 320px; gap: 18px; }
+  .testimonial { background: var(--card); padding: 18px; border-radius: 12px; }
+  
+  /* Form */
+  form { display: grid; gap: 12px; }
+  input, textarea, select {
+    background: transparent; border: 1px solid rgba(255,255,255,0.06);
+    padding: 12px; border-radius: 10px; color: inherit;
+  }
+  button {
+    cursor: pointer; border: 0; padding: 12px 14px; border-radius: 10px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2)); font-weight: 700;
+  }
+  
+  /* Footer */
+  footer { margin-top: 34px; padding: 22px 0; color: var(--muted); text-align: center; }
+  
+  /* Responsive */
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; }
+    .courses { grid-template-columns: repeat(2, 1fr); }
+    .testimonials { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .courses { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+  }
+  /* Barcha buttonlarga hover effekti */
+button:hover {
+  background-color: #ff6600; /* fon rangini o'zgartirish */
+  color: white;              /* matn rangini oq qilish */
+  transform: scale(1.05);    /* biroz kattalashtirish */
+  transition: all 0.3s ease; /* yumshoq animatsiya */
+}
+
+/* "pill" linklarga hover */
+a.pill:hover {
+  background-color: skyblue;
+  color: white;
+  transform: scale(1.05);
+  transition: all 0.3s ease;
+}
+/* Navbar linklar */
+nav a {
+  color: #3033e2;
+  text-decoration: none;
+  padding: 8px 12px;
+  transition: all 0.3s ease;
+}
+
+/* Hover effekti */
+nav a:hover {
+  background-color: skyblue; /* fon rangi */
+  color: white;              /* matn rangi */
+  border-radius: 6px;         /* burchaklarni yumaloqlash */
+  transform: scale(1.05);     /* biroz kattalashtirish */
+}
+/* Modal */
+.modal {
+  display: none; /* Dastlab yashirin */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.5);
+}
+
+/* Modal ichki qismi */
+.modal-content {
+  background: red;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 10px;
+  width: 80%;
+  max-width: 500px;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Yopish tugmasi */
+.close-btn {
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Animatsiya */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+
+.registration-form {
+  position: fixed;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  width: 90%;
+  max-width: 400px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  z-index: 2000;
+  transition: top 0.5s ease;
+}
+
+.registration-form.show {
+  top: 50px; /* Ekranning yuqorisidan 50px pastga tushadi */
+}
+
+.registration-form form {
+  display: flex;
+  flex-direction: column;
+}
+
+.registration-form input,
+.registration-form button {
+  margin: 8px 0;
+  padding: 10px;
+  font-size: 16px;
+}
+
+.registration-form button {
+  background: #ff6600;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.registration-form button:hover {
+  background: #e65500;
+}
+
+#courseSelect {
+  background-color: skyblue; /* fon rangi */
+  color: rgb(49, 61, 152); /* matn rangi */
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+#testimonials {
+  background: blue;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.testimonial-slider {
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide {
+  display: none;
+  animation: fade 1s ease-in-out;
+}
+
+.slide.active {
+  display: block;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.slide p {
+  font-size: 1.1em;
+  font-style: italic;
+  margin-bottom: 10px;
+}
+
+.slide h4 {
+  font-weight: normal;
+  color: #555;
+}
+
+a.cta {
+  display: inline-block;
+  padding: 10px 20px;
+  background: skyblue;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+a.cta:hover {
+  background: rgb(36, 164, 190); /* hover paytidagi fon rangi */
+  transform: scale(1.05); /* ozgina kattalashadi */
+}
+
+#gallery {
+  padding: 60px 20px;
+  background-color: #0d0f24;
+  color: white;
+  text-align: center;
+}
+
+#gallery h2 {
+  font-size: 2em;
+  margin-bottom: 30px;
+}
+
+.gallery-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.gallery-container img {
+  width: 100%;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-container img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(8, 156, 215, 0.5);
+}
+#achievements {
+  padding: 50px 20px;
+  background-color: #44a0de;
+  text-align: center;
+}
+
+.slider-container {
+  position: relative;
+  max-width: 1000px;
+  margin: auto;
+  overflow: hidden;
+}
+
+.slider {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.achievement-card {
+  min-width: 300px;
+  background: blue;
+  margin: 0 10px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(36, 151, 239, 0.1);
+  padding: 15px;
+}
+
+.achievement-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0,0,0,0.5);
+  color: red;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 50%;
+}
+
+.prev:hover, .next:hover {
+  background-color: rgba(0,0,0,0.8);
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+#achievementSlider .achievement-card img:hover {
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+
+
+
+#animatedImageContainer {
+  margin: 40px 0;
+  text-align: center;
+}
+
+.animated-img {
+  width: 50vw;  /* viewport width ning 90%i */
+  max-width: 600px; /* maksimal kengligi */
+  height: auto;
+  animation: float 3s ease-in-out infinite;
+  display: inline-block;
+  border-radius: 10px; /* agar xohlasangiz biroz yumaloqlik */
+}
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.animated-img {
+  width: 90vw;
+  max-width: 600px;
+  height: auto;
+  animation: float 3s ease-in-out infinite;
+  display: inline-block;
+  border-radius: 10px;
+}
+#about {
+  padding-top: 40px;  /* header balandligiga qarab sozlang */
+  margin-top: 20px;  /* header balandligiga mos keltiring */
+}
+.about-image {
+  display: block;
+  width: 100%;   /* enini kengaytirish */
+  max-height: 400px; /* balandlikni cheklash */
+  object-fit: cover;
+  margin-bottom: 20px; /* tepada va pastda bo‘sh joy */
+  border-radius: 10px;
+}
+.about-image-container {
+  width: 100%;     /* konteynerning to‘liq eni */
+  height: 300px;   /* konteyner balandligi, xohlaganingizcha o‘zgartiring */
+  overflow: hidden; /* rasm konteynerdan chiqmasin */
+  position: relative;
+}
+
+
+
+
+
+
+
+
+
